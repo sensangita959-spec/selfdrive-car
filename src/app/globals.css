@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0b0b0e;
+  color: #f7f5ee;
+}
+
+body {
+  background-color: #0b0b0e;
+  color: #f7f5ee;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(201, 168, 76, 0.35);
+  color: #fdfcf9;
+}
+
+/* Luxury thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272730;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a84c;
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #f3df9b 0%, #c9a84c 52%, #a67f28 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .luxury-border {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .luxury-gold-border {
+    border: 1px solid rgba(201, 168, 76, 0.32);
+  }
+}
