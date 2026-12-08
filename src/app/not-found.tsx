@@ -15,7 +15,7 @@ export default function NotFound() {
           Vehicle or Page Not Found
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-ivory-300/75">
-          The page you requested may have been moved, or this automobile may no longer be listed in our public gallery.
+          The page you requested may have been moved, or this rental vehicle may no longer be listed in our fleet.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link

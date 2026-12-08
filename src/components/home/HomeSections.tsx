@@ -8,18 +8,22 @@ import {
   Award,
   BadgeCheck,
   CalendarCheck,
+  CarFront,
+  CheckCircle2,
   Headphones,
-  Mail,
   MapPin,
   MessageCircle,
+  Navigation,
   Phone,
-  Quote,
-  Star,
+  Sparkles,
 } from "lucide-react";
 import type { Car, WebsiteSettings } from "@/types/database";
 import { CarCard } from "@/components/cars/CarCard";
-import { ContactForm } from "@/components/contact/ContactForm";
-import { TESTIMONIALS } from "@/lib/demo-data";
+import {
+  GoogleEnquiryForm,
+  triggerBookingFormModal,
+} from "@/components/contact/GoogleEnquiryForm";
+import { BUSINESS_MAPS_SHARE_URL } from "@/lib/demo-data";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
 
 interface HomeSectionsProps {
@@ -27,381 +31,249 @@ interface HomeSectionsProps {
   settings: WebsiteSettings;
 }
 
-const PILLARS = [
-  {
-    icon: BadgeCheck,
-    title: "Trusted Vehicles",
-    description:
-      "Every automobile is hand-selected with verified service history, clean provenance, and a rigorous 180-point master technician inspection.",
-  },
+const ABOUT_BENEFITS = [
   {
     icon: Award,
-    title: "Transparent Pricing",
+    title: "Affordable Rental Prices",
     description:
-      "Market-calibrated valuations with zero hidden documentation surprises. Clear specification sheets and full condition disclosures.",
+      "Transparent daily rental rates starting from ₹1,500 per day with flexible trip options.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Quality Maintained Vehicles",
+    description:
+      "Every car is regularly serviced and inspected for a smooth, dependable drive.",
   },
   {
     icon: CalendarCheck,
-    title: "Easy Booking",
+    title: "Easy Booking Process",
     description:
-      "Connect directly with our showroom specialists on WhatsApp to arrange a private gallery viewing, live video walkaround, or reservation.",
+      "Quick rental enquiry via our booking form or instant confirmation on WhatsApp.",
   },
   {
     icon: Headphones,
     title: "Customer Support",
     description:
-      "Dedicated post-purchase concierge guidance covering enclosed delivery, registration coordination, and ongoing maintenance.",
+      "Direct assistance from our team at +91 90153 46869 before and during your trip.",
+  },
+  {
+    icon: CarFront,
+    title: "Convenient Self-Drive Experience",
+    description:
+      "Pick your favourite car and enjoy complete freedom on city and outstation journeys.",
   },
 ];
 
 export function HomeSections({ cars, settings }: HomeSectionsProps) {
-  const featuredCars = cars.filter((c) => c.is_featured).slice(0, 3);
-  const availableInventory = cars
-    .filter((c) => c.status === "AVAILABLE")
-    .slice(0, 6);
-
+  const featuredCars = cars.filter((c) => c.is_featured).slice(0, 6);
+  const displayCars = featuredCars.length > 0 ? featuredCars : cars.slice(0, 5);
   const whatsappHref = buildGeneralWhatsAppUrl(settings.whatsapp_number);
+  const directionsUrl = settings.google_maps_url || BUSINESS_MAPS_SHARE_URL;
 
   return (
     <>
-      {/* B. Featured Cars */}
-      <section id="featured" className="border-t border-white/[0.06] bg-obsidian-900 py-24">
+      {/* Compact Booking Enquiry Section */}
+      <section
+        id="enquiry-section"
+        className="border-t border-[#D9BB62]/20 bg-[#080808] bg-obsidian-radial py-20"
+      >
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <GoogleEnquiryForm />
+        </div>
+      </section>
+
+      {/* Available Self-Drive Cars Section */}
+      <section id="featured" className="border-t border-white/[0.08] bg-[#0D0D0F] py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">
-                Curated Highlights
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-ivory-50 sm:text-5xl">
-                Featured Vehicles
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#D9BB62]/45 bg-[#D9BB62]/10 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#EFE09B]">
+                <Sparkles className="h-3.5 w-3.5 text-[#D9BB62]" />
+                <span>CAR RENTALS STARTING FROM ₹1,500 PER DAY</span>
+              </div>
+              <h2 className="mt-4 font-display text-3xl font-semibold text-white sm:text-5xl">
+                Available Self-Drive Cars
               </h2>
             </div>
             <Link
               href="/cars"
-              className="inline-flex items-center gap-2 text-sm font-medium text-gold-300 transition hover:text-gold-200"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#D9BB62]/45 bg-[#151515] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#D9BB62] transition hover:border-[#D9BB62] hover:bg-[#1C1C20]"
             >
               <span>View Full Collection</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          {featuredCars.length > 0 ? (
-            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {featuredCars.map((car, index) => (
-                <CarCard
-                  key={car.id}
-                  car={car}
-                  whatsappNumber={settings.whatsapp_number}
-                  index={index}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-12 rounded-2xl border border-white/10 bg-obsidian-850 p-10 text-center text-sm text-ivory-300/75">
-              Featured vehicles will appear here once marked as featured in the showroom dashboard.
-            </div>
-          )}
-        </div>
-      </section>
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {displayCars.map((car, index) => (
+              <CarCard
+                key={car.id}
+                car={car}
+                whatsappNumber={settings.whatsapp_number}
+                index={index}
+              />
+            ))}
+          </div>
 
-      {/* C. Available Inventory */}
-      <section className="border-t border-white/[0.06] bg-obsidian-950 bg-obsidian-radial py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">
-                Ready For Immediate Handover
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-ivory-50 sm:text-5xl">
-                Available Inventory
-              </h2>
-            </div>
+          <div className="mt-12 text-center">
             <Link
-              href="/cars?status=AVAILABLE"
-              className="inline-flex items-center gap-2 rounded-xl border border-gold-500/40 bg-obsidian-900 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-gold-300 transition hover:border-gold-400 hover:bg-obsidian-800"
+              href="/cars"
+              className="inline-flex items-center gap-2.5 rounded-xl bg-gold-gradient px-8 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#080808] shadow-gold transition hover:-translate-y-0.5"
             >
-              <span>Browse All Available</span>
+              <span>View Full Collection</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-
-          {availableInventory.length > 0 ? (
-            <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {availableInventory.map((car, index) => (
-                <CarCard
-                  key={car.id}
-                  car={car}
-                  whatsappNumber={settings.whatsapp_number}
-                  index={index}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="mt-12 rounded-2xl border border-white/10 bg-obsidian-850 p-12 text-center">
-              <p className="text-base text-ivory-200">
-                All current vehicles are reserved or sold. Contact our concierge to source your preferred specification.
-              </p>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gold-gradient px-6 py-3 text-sm font-semibold text-obsidian-950"
-              >
-                <MessageCircle className="h-4 w-4" />
-                Request Bespoke Sourcing
-              </a>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* D. Why Choose Us */}
-      <section className="border-t border-white/[0.06] bg-obsidian-900 py-24">
+      {/* About Us Section */}
+      <section id="about" className="border-t border-white/[0.08] bg-[#080808] py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">
-              The Aurelia Standard
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ivory-50 sm:text-5xl">
-              Why Discerning Collectors Choose Us
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PILLARS.map((pillar, i) => {
-              const Icon = pillar.icon;
-              return (
-                <motion.div
-                  key={pillar.title}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: i * 0.08 }}
-                  className="rounded-2xl border border-white/10 bg-obsidian-850/80 p-7 transition-colors hover:border-gold-500/40"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/35 bg-gold-500/10 text-gold-300">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-ivory-50">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ivory-300/75">
-                    {pillar.description}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* E. About Our Showroom */}
-      <section id="about" className="border-t border-white/[0.06] bg-obsidian-950 py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-gold-500/25 lg:col-span-6"
-          >
-            <Image
-              src="/images/showroom-interior.jpg"
-              alt={`${settings.showroom_name} private automotive gallery`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian-950/70 via-transparent to-transparent" />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">
-              About Our Showroom
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ivory-50 sm:text-5xl">
-              Crafted Around Automotive Heritage
-            </h2>
-            <p className="mt-6 text-base leading-relaxed text-ivory-200/80">
-              {settings.about_content}
-            </p>
-
-            <div className="mt-8 grid gap-4 border-y border-white/10 py-6 sm:grid-cols-2">
-              <div>
-                <div className="text-xs uppercase tracking-[0.18em] text-gold-400">
-                  Showroom Gallery
-                </div>
-                <div className="mt-1.5 text-sm text-ivory-100">{settings.address}</div>
-              </div>
-              <div>
-                <div className="text-xs uppercase tracking-[0.18em] text-gold-400">
-                  Opening Hours
-                </div>
-                <div className="mt-1.5 text-sm text-ivory-100">{settings.opening_hours}</div>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-ivory-50 transition hover:border-gold-500/50"
-              >
-                <span>Our Heritage & Process</span>
-                <ArrowRight className="h-4 w-4 text-gold-400" />
-              </Link>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-gold-gradient px-6 py-3 text-sm font-semibold text-obsidian-950 shadow-gold"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Book Private Viewing</span>
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* F. Customer Testimonials */}
-      <section className="border-t border-white/[0.06] bg-obsidian-900 py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">
-              Client Voices
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ivory-50 sm:text-5xl">
-              Trusted by Collectors & Enthusiasts
-            </h2>
-          </div>
-
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {TESTIMONIALS.map((item, i) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: i * 0.08 }}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-obsidian-850 p-8"
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div className="flex gap-1 text-gold-400">
-                      {Array.from({ length: item.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-4 w-4 fill-gold-400" />
-                      ))}
-                    </div>
-                    <Quote className="h-6 w-6 text-gold-500/30" />
-                  </div>
-                  <p className="mt-5 text-sm leading-relaxed text-ivory-200/85">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-white/10 pt-4">
-                  <div className="font-display text-lg font-semibold text-ivory-50">
-                    {item.name}
-                  </div>
-                  <div className="text-xs uppercase tracking-[0.14em] text-gold-400/85">
-                    {item.role}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* G. Contact Section */}
-      <section id="contact" className="border-t border-white/[0.06] bg-obsidian-950 py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-gold-400">
-                Speak With Our Team
-              </p>
-              <h2 className="font-display text-3xl font-semibold text-ivory-50 sm:text-5xl">
-                Private Appointments & Inquiries
-              </h2>
-              <p className="text-sm leading-relaxed text-ivory-300/80">
-                Have a question about provenance, bespoke financing, enclosed shipping, or scheduling a showroom visit? Reach our concierge instantly via WhatsApp or send us a direct inquiry.
-              </p>
-
-              <div className="space-y-4 pt-2">
-                <div className="flex items-start gap-4 rounded-xl border border-white/10 bg-obsidian-900 p-4">
-                  <Phone className="mt-0.5 h-5 w-5 text-gold-400" />
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.16em] text-ivory-300/65">
-                      Direct Telephone
-                    </div>
-                    <a
-                      href={`tel:${settings.phone_number.replace(/[^\d+]/g, "")}`}
-                      className="mt-1 block text-sm font-medium text-ivory-50 hover:text-gold-300"
-                    >
-                      {settings.phone_number}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 rounded-xl border border-white/10 bg-obsidian-900 p-4">
-                  <Mail className="mt-0.5 h-5 w-5 text-gold-400" />
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.16em] text-ivory-300/65">
-                      Concierge Email
-                    </div>
-                    <a
-                      href={`mailto:${settings.email}`}
-                      className="mt-1 block text-sm font-medium text-ivory-50 hover:text-gold-300"
-                    >
-                      {settings.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4 rounded-xl border border-white/10 bg-obsidian-900 p-4">
-                  <MapPin className="mt-0.5 h-5 w-5 text-gold-400" />
-                  <div>
-                    <div className="text-xs uppercase tracking-[0.16em] text-ivory-300/65">
-                      Showroom Address
-                    </div>
-                    <p className="mt-1 text-sm text-ivory-50">{settings.address}</p>
-                    {settings.google_maps_url && (
-                      <a
-                        href={settings.google_maps_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-1.5 inline-block text-xs font-medium text-gold-400 underline underline-offset-4 hover:text-gold-300"
-                      >
-                        Get Directions
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-obsidian-950 shadow-gold transition hover:opacity-95"
-              >
-                <MessageCircle className="h-4 w-4" />
-                <span>Chat on WhatsApp Now</span>
-              </a>
-            </div>
-
-            <div className="lg:col-span-7">
-              <ContactForm
-                whatsappNumber={settings.whatsapp_number}
-                showroomName={settings.showroom_name}
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <motion.div
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-[#D9BB62]/30 lg:col-span-6"
+            >
+              <Image
+                src="/images/Hundai I-20/WhatsApp Image 2026-12-08 at 7.43.42 PM.jpeg"
+                alt="SAASTA Selfdrive maintained rental car"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/65 via-transparent to-transparent" />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-6"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D9BB62]">
+                Drive On Your Own Terms
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-semibold text-white sm:text-5xl">
+                ABOUT SAASTA SELFDRIVE
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-[#D6D6D6]">
+                At SAASTA, we believe every journey should be comfortable, affordable and convenient. We provide quality self-drive rental cars at competitive prices so you can travel on your own terms.
+              </p>
+
+              <ul className="mt-7 space-y-3 text-sm text-[#D6D6D6]">
+                {ABOUT_BENEFITS.map((item) => (
+                  <li key={item.title} className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D9BB62]" />
+                    <span>
+                      <strong className="font-semibold text-white">
+                        {item.title}:
+                      </strong>{" "}
+                      <span className="text-[#B8B8B8]">{item.description}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white transition hover:border-[#D9BB62]/60"
+                >
+                  <span>About Us</span>
+                  <ArrowRight className="h-4 w-4 text-[#D9BB62]" />
+                </Link>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gold-gradient px-6 py-3 text-sm font-semibold text-[#080808] shadow-gold"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WhatsApp Us</span>
+                </a>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="border-t border-white/[0.08] bg-[#151515] py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="rounded-2xl border border-[#D9BB62]/35 bg-[#080808] p-8 shadow-card sm:p-12">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="space-y-5 lg:col-span-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#D9BB62]">
+                  Contact SAASTA Selfdrive
+                </p>
+                <h2 className="font-display text-3xl font-semibold text-white sm:text-5xl">
+                  Ready to Hit the Road?
+                </h2>
+                <p className="text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+                  Reach out directly on WhatsApp, call us for rental availability, or open our quick booking enquiry form.
+                </p>
+
+                <div className="grid gap-4 pt-2 sm:grid-cols-2">
+                  <div className="rounded-xl border border-white/10 bg-[#151515] p-4">
+                    <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#D9BB62]">
+                      <Phone className="h-3.5 w-3.5" />
+                      <span>Phone &amp; WhatsApp</span>
+                    </div>
+                    <a
+                      href={`tel:${settings.whatsapp_number.replace(/[^\d+]/g, "")}`}
+                      className="mt-2 block text-base font-semibold text-white hover:text-[#D9BB62]"
+                    >
+                      {settings.whatsapp_number}
+                    </a>
+                  </div>
+
+                  <div className="rounded-xl border border-white/10 bg-[#151515] p-4">
+                    <div className="flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#D9BB62]">
+                      <MapPin className="h-3.5 w-3.5" />
+                      <span>Business Location</span>
+                    </div>
+                    <p className="mt-2 text-sm text-[#D6D6D6]">
+                      {settings.address}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-3.5 lg:col-span-5">
+                <button
+                  type="button"
+                  onClick={triggerBookingFormModal}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#080808] shadow-gold transition hover:opacity-95"
+                >
+                  <CalendarCheck className="h-4 w-4" />
+                  <span>OPEN BOOKING FORM</span>
+                </button>
+
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D9BB62]/50 bg-[#151515] px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#D9BB62] transition hover:bg-[#1C1C20]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  <span>WHATSAPP US</span>
+                </a>
+
+                <a
+                  href={directionsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:border-[#D9BB62]/60"
+                >
+                  <Navigation className="h-4 w-4 text-[#D9BB62]" />
+                  <span>GET DIRECTIONS</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

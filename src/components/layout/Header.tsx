@@ -59,39 +59,46 @@ export function Header({ settings }: HeaderProps) {
     }
   };
 
+  const brandTitle =
+    !settings.showroom_name ||
+    settings.showroom_name === "PRIME MOTORS" ||
+    settings.showroom_name === "AURELIA MOTORS"
+      ? "SAASTA"
+      : settings.showroom_name;
+
   const whatsappHref = buildGeneralWhatsAppUrl(
     settings.whatsapp_number,
-    `Hello ${settings.showroom_name}! I would like to connect with a showroom specialist.`
+    "Hello SAASTA, I am interested in booking a self-drive car. Please share the available vehicles and rental prices."
   );
 
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-obsidian-950/90 shadow-lg backdrop-blur-xl"
-          : "border-b border-white/[0.05] bg-obsidian-950/65 backdrop-blur-md"
+          ? "border-b border-[#D9BB62]/25 bg-[#080808]/95 shadow-lg backdrop-blur-xl"
+          : "border-b border-white/[0.08] bg-[#080808]/85 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Showroom Logo (Normal click -> Home, 7 clicks within 5s -> Admin Login) */}
+        {/* Brand Logo (Normal click -> Home, 7 clicks within 5s -> Admin Login) */}
         <Link
           href="/"
           onClick={handleLogoClick}
           className="group flex select-none items-center gap-3 touch-manipulation focus:outline-none"
-          aria-label={`${settings.showroom_name} Home`}
+          aria-label={`${brandTitle} Selfdrive Car Rental Service Home`}
         >
           {settings.logo_url ? (
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-gold-500/40 bg-obsidian-900">
+            <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-[#D9BB62]/40 bg-[#151515]">
               <Image
                 src={settings.logo_url}
-                alt={settings.showroom_name}
+                alt={brandTitle}
                 fill
                 sizes="40px"
                 className="object-contain p-1"
               />
             </div>
           ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold-500/45 bg-gradient-to-br from-obsidian-800 to-obsidian-950 shadow-[0_0_20px_rgba(201,168,76,0.18)] transition-transform duration-200 group-hover:scale-105">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D9BB62]/50 bg-gradient-to-br from-[#151515] to-[#080808] shadow-[0_0_20px_rgba(217,187,98,0.18)] transition-transform duration-200 group-hover:scale-105">
               <svg
                 viewBox="0 0 36 36"
                 fill="none"
@@ -100,25 +107,24 @@ export function Header({ settings }: HeaderProps) {
               >
                 <path
                   d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
-                  stroke="#C9A84C"
+                  stroke="#D9BB62"
                   strokeWidth="1.5"
                 />
                 <path
-                  d="M11 24L18 10L25 24M13.5 19.5H22.5"
-                  stroke="#F0D98D"
-                  strokeWidth="1.7"
+                  d="M12.5 22.5C12.5 24 14.5 25 18 25C21.5 25 23.5 23.8 23.5 21.8C23.5 19.8 21.5 19 18 18C14.5 17 12.8 16.1 12.8 14.2C12.8 12.2 14.8 11 18 11C21.2 11 23 12 23 13.5"
+                  stroke="#EFE09B"
+                  strokeWidth="1.8"
                   strokeLinecap="round"
-                  strokeLinejoin="round"
                 />
               </svg>
             </div>
           )}
           <div className="flex flex-col">
-            <span className="font-display text-lg font-semibold tracking-[0.22em] text-ivory-50 transition-colors group-hover:text-gold-300 sm:text-xl">
-              {settings.showroom_name}
+            <span className="font-display text-lg font-semibold tracking-[0.22em] text-white transition-colors group-hover:text-[#D9BB62] sm:text-xl">
+              {brandTitle}
             </span>
-            <span className="text-[10px] uppercase tracking-[0.28em] text-gold-400/80">
-              Private Automotive Gallery
+            <span className="text-[9px] uppercase tracking-[0.24em] text-[#D9BB62] sm:text-[10px]">
+              SELFDRIVE CAR RENTAL SERVICE
             </span>
           </div>
         </Link>
@@ -135,7 +141,7 @@ export function Header({ settings }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={`relative py-1 text-sm font-medium tracking-wide transition-colors ${
-                  active ? "text-gold-300" : "text-ivory-200/80 hover:text-ivory-50"
+                  active ? "text-[#D9BB62]" : "text-[#D6D6D6] hover:text-white"
                 }`}
               >
                 {item.label}
@@ -150,13 +156,13 @@ export function Header({ settings }: HeaderProps) {
           })}
         </nav>
 
-        {/* Desktop WhatsApp CTA & Mobile Toggle */}
+        {/* Desktop WhatsApp Concierge CTA & Mobile Toggle */}
         <div className="flex items-center gap-3">
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-obsidian-950 shadow-gold transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#080808] shadow-gold transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp Concierge</span>
@@ -165,7 +171,7 @@ export function Header({ settings }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-ivory-100 transition hover:border-gold-500/50 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white transition hover:border-[#D9BB62]/60 lg:hidden"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
           >
@@ -182,7 +188,7 @@ export function Header({ settings }: HeaderProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-white/10 bg-obsidian-950/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-white/10 bg-[#080808]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="space-y-2 px-4 py-5">
               {NAV_ITEMS.map((item) => {
@@ -196,8 +202,8 @@ export function Header({ settings }: HeaderProps) {
                     href={item.href}
                     className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                       active
-                        ? "border border-gold-500/35 bg-gold-500/10 text-gold-300"
-                        : "text-ivory-200 hover:bg-white/[0.05] hover:text-ivory-50"
+                        ? "border border-[#D9BB62]/40 bg-[#D9BB62]/10 text-[#D9BB62]"
+                        : "text-[#D6D6D6] hover:bg-white/[0.05] hover:text-white"
                     }`}
                   >
                     {item.label}
@@ -209,7 +215,7 @@ export function Header({ settings }: HeaderProps) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-obsidian-950 shadow-gold"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient px-5 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[#080808] shadow-gold"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>WhatsApp Concierge</span>

@@ -10,24 +10,28 @@ const config: Config = {
     extend: {
       colors: {
         obsidian: {
-          950: "#060608",
-          900: "#0B0B0E",
-          850: "#111115",
-          800: "#17171D",
-          700: "#22222B",
+          950: "#080808",
+          900: "#0D0D0F",
+          850: "#151515",
+          800: "#1C1C20",
+          700: "#27272D",
         },
         gold: {
-          300: "#F0D98D",
-          400: "#DFC06B",
+          300: "#EFE09B",
+          400: "#D9BB62",
           500: "#C9A84C",
           600: "#A88631",
           700: "#7E621E",
         },
         ivory: {
-          50: "#FDFCF9",
-          100: "#F7F5EE",
-          200: "#E8E3D5",
-          300: "#CFC8B8",
+          50: "#FFFFFF",
+          100: "#F7F7F7",
+          200: "#D6D6D6",
+          300: "#B8B8B8",
+        },
+        navy: {
+          900: "#062D4D",
+          950: "#042038",
         },
       },
       fontFamily: {
@@ -35,11 +39,11 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       backgroundImage: {
-        "gold-gradient": "linear-gradient(135deg, #E5C76B 0%, #C9A84C 50%, #9E7C28 100%)",
-        "obsidian-radial": "radial-gradient(circle at top center, rgba(201,168,76,0.12) 0%, rgba(11,11,14,0) 65%)",
+        "gold-gradient": "linear-gradient(135deg, #EFE09B 0%, #D9BB62 50%, #A88631 100%)",
+        "obsidian-radial": "radial-gradient(circle at top center, rgba(217,187,98,0.12) 0%, rgba(8,8,8,0) 65%)",
       },
       boxShadow: {
-        gold: "0 10px 35px -10px rgba(201, 168, 76, 0.35)",
+        gold: "0 10px 35px -10px rgba(217, 187, 98, 0.35)",
         card: "0 20px 50px -15px rgba(0, 0, 0, 0.7)",
       },
     },

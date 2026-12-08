@@ -20,10 +20,8 @@ export function CarCatalogClient({
 }: CarCatalogClientProps) {
   const [search, setSearch] = useState("");
   const [brand, setBrand] = useState("ALL");
-  const [priceRange, setPriceRange] = useState("ALL");
   const [year, setYear] = useState("ALL");
   const [fuelType, setFuelType] = useState("ALL");
-  const [transmission, setTransmission] = useState("ALL");
   const [availability, setAvailability] = useState(
     ["AVAILABLE", "NOT AVAILABLE", "SOLD"].includes(initialStatus)
       ? initialStatus
@@ -37,15 +35,27 @@ export function CarCatalogClient({
     [cars]
   );
   const years = useMemo(
-    () => Array.from(new Set(cars.map((c) => c.year))).sort((a, b) => b - a),
+    () =>
+      Array.from(
+        new Set(
+          cars.map((c) => c.year).filter((y): y is number => typeof y === "number")
+        )
+      ).sort((a, b) => b - a),
     [cars]
   );
   const fuelTypes = useMemo(
-    () => Array.from(new Set(cars.map((c) => c.fuel_type))).sort(),
+    () =>
+      Array.from(
+        new Set(
+          cars
+            .map((c) => c.fuel_type)
+            .filter((f): f is string => Boolean(f))
+        )
+      ).sort(),
     [cars]
   );
-  const transmissions = useMemo(
-    () => Array.from(new Set(cars.map((c) => c.transmission))).sort(),
+  const hasAnyPrice = useMemo(
+    () => cars.some((c) => typeof c.price === "number"),
     [cars]
   );
 
@@ -54,46 +64,40 @@ export function CarCatalogClient({
 
     const matches = cars.filter((car) => {
       if (q) {
-        const hay = `${car.name} ${car.brand} ${car.model} ${car.year} ${car.engine_capacity}`.toLowerCase();
+        const hay = `${car.name} ${car.brand} ${car.model} ${car.year ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (brand !== "ALL" && car.brand !== brand) return false;
-      if (year !== "ALL" && String(car.year) !== year) return false;
-      if (fuelType !== "ALL" && car.fuel_type !== fuelType) return false;
-      if (transmission !== "ALL" && car.transmission !== transmission) return false;
+      if (year !== "ALL" && String(car.year ?? "") !== year) return false;
+      if (fuelType !== "ALL" && (car.fuel_type ?? "") !== fuelType) return false;
       if (availability !== "ALL" && car.status !== availability) return false;
-
-      if (priceRange === "UNDER_150K" && car.price >= 150000) return false;
-      if (priceRange === "150K_225K" && (car.price < 150000 || car.price > 225000)) return false;
-      if (priceRange === "225K_300K" && (car.price < 225000 || car.price > 300000)) return false;
-      if (priceRange === "OVER_300K" && car.price <= 300000) return false;
 
       return true;
     });
 
     return [...matches].sort((a, b) => {
-      if (sortBy === "price_asc") return a.price - b.price;
-      if (sortBy === "price_desc") return b.price - a.price;
+      if (sortBy === "price_asc") {
+        return (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER);
+      }
+      if (sortBy === "price_desc") {
+        return (b.price ?? 0) - (a.price ?? 0);
+      }
       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
     });
-  }, [cars, search, brand, priceRange, year, fuelType, transmission, availability, sortBy]);
+  }, [cars, search, brand, year, fuelType, availability, sortBy]);
 
   const hasActiveFilters =
     search !== "" ||
     brand !== "ALL" ||
-    priceRange !== "ALL" ||
     year !== "ALL" ||
     fuelType !== "ALL" ||
-    transmission !== "ALL" ||
     availability !== "ALL";
 
   const resetFilters = () => {
     setSearch("");
     setBrand("ALL");
-    setPriceRange("ALL");
     setYear("ALL");
     setFuelType("ALL");
-    setTransmission("ALL");
     setAvailability("ALL");
     setSortBy("newest");
   };
@@ -109,7 +113,7 @@ export function CarCatalogClient({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by car name, brand, or model (e.g. Porsche, AMG, GT3)..."
+              placeholder="Search by car name, brand, or variant (e.g. Nexon, i20, Kwid, Punch)..."
               className="w-full rounded-xl border border-white/10 bg-obsidian-950 py-3 pl-11 pr-4 text-sm text-ivory-50 placeholder:text-ivory-300/40 focus:border-gold-500 focus:outline-none"
             />
           </div>
@@ -124,27 +128,29 @@ export function CarCatalogClient({
               <span>Filters</span>
             </button>
 
-            <div className="flex items-center gap-2">
-              <label htmlFor="sort-cars" className="text-xs uppercase tracking-[0.14em] text-ivory-300/70">
-                Sort
-              </label>
-              <select
-                id="sort-cars"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-3 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
-              >
-                <option value="newest">Newest First</option>
-                <option value="price_asc">Price: Low to High</option>
-                <option value="price_desc">Price: High to Low</option>
-              </select>
-            </div>
+            {hasAnyPrice && (
+              <div className="flex items-center gap-2">
+                <label htmlFor="sort-cars" className="text-xs uppercase tracking-[0.14em] text-ivory-300/70">
+                  Sort
+                </label>
+                <select
+                  id="sort-cars"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="rounded-xl border border-white/10 bg-obsidian-950 px-3.5 py-3 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
+                >
+                  <option value="newest">Newest First</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                </select>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Filter Controls */}
         <div
-          className={`mt-5 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-6 ${
+          className={`mt-5 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4 ${
             showMobileFilters ? "grid" : "hidden lg:grid"
           }`}
         >
@@ -168,77 +174,6 @@ export function CarCatalogClient({
 
           <div>
             <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
-              Price Range
-            </label>
-            <select
-              value={priceRange}
-              onChange={(e) => setPriceRange(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
-            >
-              <option value="ALL">Any Price</option>
-              <option value="UNDER_150K">Under $150,000</option>
-              <option value="150K_225K">$150,000 – $225,000</option>
-              <option value="225K_300K">$225,000 – $300,000</option>
-              <option value="OVER_300K">Over $300,000</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
-              Year
-            </label>
-            <select
-              value={year}
-              onChange={(e) => setYear(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
-            >
-              <option value="ALL">All Years</option>
-              {years.map((y) => (
-                <option key={y} value={String(y)}>
-                  {y}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
-              Fuel Type
-            </label>
-            <select
-              value={fuelType}
-              onChange={(e) => setFuelType(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
-            >
-              <option value="ALL">All Fuel Types</option>
-              {fuelTypes.map((f) => (
-                <option key={f} value={f}>
-                  {f}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
-              Transmission
-            </label>
-            <select
-              value={transmission}
-              onChange={(e) => setTransmission(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
-            >
-              <option value="ALL">All Transmissions</option>
-              {transmissions.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
               Availability
             </label>
             <select
@@ -252,6 +187,46 @@ export function CarCatalogClient({
               <option value="SOLD">Sold</option>
             </select>
           </div>
+
+          {years.length > 0 && (
+            <div>
+              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
+                Year
+              </label>
+              <select
+                value={year}
+                onChange={(e) => setYear(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
+              >
+                <option value="ALL">All Years</option>
+                {years.map((y) => (
+                  <option key={y} value={String(y)}>
+                    {y}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
+
+          {fuelTypes.length > 0 && (
+            <div>
+              <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
+                Fuel Type
+              </label>
+              <select
+                value={fuelType}
+                onChange={(e) => setFuelType(e.target.value)}
+                className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
+              >
+                <option value="ALL">All Fuel Types</option>
+                {fuelTypes.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
       </div>
 
@@ -259,7 +234,7 @@ export function CarCatalogClient({
       <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-ivory-300/80">
         <p>
           Showing <span className="font-semibold text-gold-300">{filteredCars.length}</span>{" "}
-          of {cars.length} showroom vehicles
+          of {cars.length} rental vehicles
         </p>
 
         {hasActiveFilters && (
@@ -292,7 +267,7 @@ export function CarCatalogClient({
             No Matching Vehicles Found
           </h3>
           <p className="mt-2 text-sm text-ivory-300/75">
-            Adjust your filters or search criteria to explore our remaining luxury inventory.
+            Adjust your filters or search criteria to explore our available self-drive rental cars.
           </p>
           <button
             type="button"

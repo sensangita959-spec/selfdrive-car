@@ -11,6 +11,8 @@ interface CarGalleryProps {
   carName: string;
 }
 
+const FALLBACK_IMAGE = "/images/Nexon/Sunlit White Tata Nexon Front View.png";
+
 export function CarGallery({ images, carName }: CarGalleryProps) {
   const gallery =
     images.length > 0
@@ -19,7 +21,7 @@ export function CarGallery({ images, carName }: CarGalleryProps) {
           {
             id: "fallback",
             car_id: "",
-            image_url: "/images/car-porsche-1.jpg",
+            image_url: FALLBACK_IMAGE,
             storage_path: null,
             alt_text: carName,
             is_cover: true,
@@ -170,7 +172,7 @@ export function CarGallery({ images, carName }: CarGalleryProps) {
                 alt={current.alt_text || carName}
                 fill
                 sizes="100vw"
-                className="object-contain bg-black"
+                className="bg-black object-contain"
               />
               {gallery.length > 1 && (
                 <>

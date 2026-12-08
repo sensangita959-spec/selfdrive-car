@@ -585,7 +585,7 @@ export function AdminDashboardClient({
                       const cover =
                         car.car_images?.find((i) => i.is_cover)?.image_url ||
                         car.car_images?.[0]?.image_url ||
-                        "/images/car-porsche-1.jpg";
+                        "/images/Nexon/Sunlit White Tata Nexon Front View.png";
                       return (
                         <div
                           key={car.id}
@@ -603,13 +603,18 @@ export function AdminDashboardClient({
                             </div>
                             <div>
                               <div className="font-medium text-ivory-50">
-                                {car.year} {car.name}
+                                {car.year ? `${car.year} ` : ""}{car.name}
                               </div>
                               <div className="text-xs text-ivory-300/65">
-                                {car.brand} • {car.model} •{" "}
-                                <span className="text-gold-300">
-                                  {formatCurrency(car.price, car.currency)}
-                                </span>
+                                {car.brand} • {car.model}
+                                {car.price != null ? (
+                                  <>
+                                    {" "}•{" "}
+                                    <span className="text-gold-300">
+                                      {formatCurrency(car.price, car.currency)}
+                                    </span>
+                                  </>
+                                ) : null}
                               </div>
                             </div>
                           </div>
@@ -682,7 +687,7 @@ export function AdminDashboardClient({
                   const cover =
                     car.car_images?.find((i) => i.is_cover)?.image_url ||
                     car.car_images?.[0]?.image_url ||
-                    "/images/car-porsche-1.jpg";
+                    "/images/Nexon/Sunlit White Tata Nexon Front View.png";
                   const busy = busyCarId === car.id;
 
                   return (
@@ -715,7 +720,9 @@ export function AdminDashboardClient({
                             {car.name}
                           </h3>
                           <p className="text-xs text-ivory-300/70">
-                            {car.model} • {formatCurrency(car.price, car.currency)} •{" "}
+                            {car.model}
+                            {car.price != null ? ` • ${formatCurrency(car.price, car.currency)}` : ""}
+                            {" • "}
                             {car.car_images?.length ?? 0} photos
                           </p>
                         </div>
@@ -1080,7 +1087,7 @@ export function AdminDashboardClient({
                   Customer Inquiries ({inquiries.length})
                 </h2>
                 <p className="mt-1 text-sm text-ivory-300/70">
-                  Review messages submitted through the public contact form and respond directly via WhatsApp.
+                  Review database inquiries stored in Supabase. Note: Submissions made via the homepage Google Form are recorded directly in your connected Google Sheet.
                 </p>
               </div>
 

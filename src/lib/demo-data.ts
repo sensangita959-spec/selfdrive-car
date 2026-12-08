@@ -1,311 +1,130 @@
 import type { Car, WebsiteSettings } from "@/types/database";
+import { OFFICIAL_WHATSAPP_NUMBER } from "@/lib/whatsapp";
+
+export const BUSINESS_LOCATION_NAME = "SILIGURI SELF DRIVE CAR RENTAL SERVICE";
+export const BUSINESS_LOCATION_AREA = "Siliguri, West Bengal (Location Pin Verified via Google)";
+export const BUSINESS_MAPS_SHARE_URL = "https://share.google/0CximROyQRmEfM5X1";
+export const BUSINESS_MAPS_EMBED_URL =
+  "https://www.google.com/maps?q=SILIGURI+SELF+DRIVE+CAR+RENTAL+SERVICE+Siliguri+West+Bengal&output=embed";
 
 export const DEFAULT_WEBSITE_SETTINGS: WebsiteSettings = {
   id: 1,
-  showroom_name: "AURELIA MOTORS",
+  showroom_name: "SAASTA",
   logo_url: "",
-  whatsapp_number: "+15550192834",
-  phone_number: "+1 (555) 019-2834",
-  email: "concierge@aureliamotors.com",
-  address: "450 Luxury Boulevard, Beverly Hills, CA 90210",
-  google_maps_url: "https://maps.google.com/?q=Beverly+Hills+CA+90210",
-  facebook_url: "https://facebook.com",
-  instagram_url: "https://instagram.com",
-  youtube_url: "https://youtube.com",
-  opening_hours: "Mon – Sat: 9:00 AM – 7:30 PM | Sun: By Private Appointment",
-  homepage_headline: "Find Your Dream Car Today.",
-  homepage_description: "Discover premium cars at the best value.",
+  whatsapp_number: OFFICIAL_WHATSAPP_NUMBER,
+  phone_number: OFFICIAL_WHATSAPP_NUMBER,
+  email: "",
+  address: `${BUSINESS_LOCATION_NAME}, Siliguri, West Bengal`,
+  google_maps_url: BUSINESS_MAPS_SHARE_URL,
+  facebook_url: "",
+  instagram_url: "",
+  youtube_url: "",
+  opening_hours: "Contact us for booking availability.",
+  homepage_headline: "Find Your Perfect Ride. Drive Your Freedom.",
+  homepage_description:
+    "Experience comfortable, affordable and reliable self-drive car rentals. Choose your favourite vehicle and enjoy every journey with complete freedom.",
   about_content:
-    "Founded on a passion for automotive excellence, Aurelia Motors curates low-mileage, certified luxury and performance vehicles. Every automobile undergoes a comprehensive multi-point mechanical and provenance inspection before entering our showroom floor, ensuring effortless confidence from first inquiry to private handover.",
-  updated_at: "2026-01-01T00:00:00.000Z",
+    "At SAASTA, we believe every journey should be comfortable, affordable and convenient. We provide quality self-drive rental cars at competitive prices so you can travel on your own terms.",
+  updated_at: "2026-12-09T00:00:00.000Z",
 };
 
-/**
- * Clearly marked DEMO vehicles used ONLY when Supabase credentials are not yet configured.
- * Once NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are provided,
- * all listings load dynamically from PostgreSQL.
- */
-export const DEMO_CARS: Car[] = [
-  {
-    id: "demo-porsche-911-turbo-s",
-    slug: "porsche-911-turbo-s-2024",
-    brand: "Porsche",
-    name: "Porsche 911 Turbo S",
-    model: "992 Coupe PDK",
-    year: 2024,
-    price: 248500,
-    currency: "USD",
-    fuel_type: "Petrol",
-    transmission: "8-Speed PDK Automatic",
-    mileage: 1850,
-    mileage_unit: "km",
-    engine_capacity: "3.7L Twin-Turbo Flat-6 (640 HP)",
-    seating_capacity: 4,
-    exterior_details:
-      'Chalk Metallic finish, 20"/21" 911 Turbo S Exclusive Design wheels in Satin Black, Carbon Fiber Roof, Matrix LED Headlights in Black, Porsche Ceramic Composite Brakes (PCCB).',
-    interior_details:
-      "Two-Tone Club Leather in Truffle Brown & Black, 18-Way Adaptive Sport Seats Plus, Matte Carbon Fiber Interior Trim, Burmester High-End Surround Sound, Sport Chrono Stopwatch.",
-    description:
-      "An impeccably specified 2024 Porsche 911 Turbo S with full paint protection film and complete Porsche dealer service documentation. Delivers blistering 0-60 mph performance in 2.6 seconds paired with effortless grand touring comfort.",
-    status: "AVAILABLE",
-    is_featured: true,
-    is_visible: true,
-    created_at: "2026-02-15T10:00:00.000Z",
-    updated_at: "2026-02-15T10:00:00.000Z",
-    car_images: [
-      {
-        id: "demo-img-1",
-        car_id: "demo-porsche-911-turbo-s",
-        image_url: "/images/car-porsche-1.jpg",
-        storage_path: null,
-        alt_text: "Porsche 911 Turbo S Chalk Metallic exterior front three-quarter",
-        is_cover: true,
-        sort_order: 0,
-        created_at: "2026-02-15T10:00:00.000Z",
-      },
-      {
-        id: "demo-img-2",
-        car_id: "demo-porsche-911-turbo-s",
-        image_url: "/images/car-porsche-interior.jpg",
-        storage_path: null,
-        alt_text: "Porsche 911 Turbo S saddle brown leather cockpit",
-        is_cover: false,
-        sort_order: 1,
-        created_at: "2026-02-15T10:00:00.000Z",
-      },
-      {
-        id: "demo-img-3",
-        car_id: "demo-porsche-911-turbo-s",
-        image_url: "/images/showroom-interior.jpg",
-        storage_path: null,
-        alt_text: "Aurelia Motors luxury presentation gallery",
-        is_cover: false,
-        sort_order: 2,
-        created_at: "2026-02-15T10:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "demo-mercedes-amg-gt-63",
-    slug: "mercedes-amg-gt-63-2024",
-    brand: "Mercedes-AMG",
-    name: "Mercedes-AMG GT 63 S",
-    model: "4MATIC+ Coupe",
-    year: 2024,
-    price: 196000,
-    currency: "USD",
-    fuel_type: "Petrol",
-    transmission: "9-Speed AMG SPEEDSHIFT MCT",
-    mileage: 3200,
-    mileage_unit: "km",
-    engine_capacity: "4.0L Handcrafted Biturbo V8 (630 HP)",
-    seating_capacity: 4,
-    exterior_details:
-      'Designo Selenite Grey Magno matte finish, AMG Aerodynamics Package, 21" AMG Forged Cross-Spoke Satin Black wheels, Panoramic Glass Roof, Active Rear-Axle Steering.',
-    interior_details:
-      "Exclusive Black Nappa Leather with Gold contrast diamond stitching, AMG Performance Steering Wheel in DINAMICA, MBUX Dual Widescreen Cockpit, Burmester 3D Surround Audio.",
-    description:
-      'Handcrafted in Affalterbach under the "One Man, One Engine" philosophy. This 2024 AMG GT 63 S combines aggressive sculpted proportions with commanding V8 authority and bespoke cockpit craftsmanship.',
-    status: "AVAILABLE",
-    is_featured: true,
-    is_visible: true,
-    created_at: "2026-02-14T10:00:00.000Z",
-    updated_at: "2026-02-14T10:00:00.000Z",
-    car_images: [
-      {
-        id: "demo-img-4",
-        car_id: "demo-mercedes-amg-gt-63",
-        image_url: "/images/car-mercedes-1.jpg",
-        storage_path: null,
-        alt_text: "Mercedes-AMG GT 63 S Satin Grey exterior",
-        is_cover: true,
-        sort_order: 0,
-        created_at: "2026-02-14T10:00:00.000Z",
-      },
-      {
-        id: "demo-img-5",
-        car_id: "demo-mercedes-amg-gt-63",
-        image_url: "/images/car-mercedes-interior.jpg",
-        storage_path: null,
-        alt_text: "Mercedes-AMG GT 63 S Nappa leather interior",
-        is_cover: false,
-        sort_order: 1,
-        created_at: "2026-02-14T10:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "demo-porsche-911-gt3-rs",
-    slug: "porsche-911-gt3-rs-2025",
-    brand: "Porsche",
-    name: "Porsche 911 GT3 RS",
-    model: "Weissach Package",
-    year: 2025,
-    price: 318000,
-    currency: "USD",
-    fuel_type: "Petrol",
-    transmission: "7-Speed PDK Motorsport",
-    mileage: 480,
-    mileage_unit: "km",
-    engine_capacity: "4.0L Naturally Aspirated Flat-6 (518 HP)",
-    seating_capacity: 2,
-    exterior_details:
-      "Obsidian Black Metallic with exposed Satin Carbon Weissach Package, Forged Magnesium Wheels, Active DRS Swan-Neck Rear Wing, Front Axle Lift System.",
-    interior_details:
-      "Full Carbon Bucket Seats in Black Leather & Race-Tex, Deviated Gold Stitching, Chrono Package with Lap Trigger Prep, Carbon Fiber Roll Cage.",
-    description:
-      "Delivery-mileage Weissach-equipped 911 GT3 RS finished in menacing Obsidian Black. Engineered directly from Porsche Motorsport aerodynamics for unrivaled track precision and collector prestige.",
-    status: "AVAILABLE",
-    is_featured: true,
-    is_visible: true,
-    created_at: "2026-02-13T10:00:00.000Z",
-    updated_at: "2026-02-13T10:00:00.000Z",
-    car_images: [
-      {
-        id: "demo-img-6",
-        car_id: "demo-porsche-911-gt3-rs",
-        image_url: "/images/hero-car.jpg",
-        storage_path: null,
-        alt_text: "Porsche 911 GT3 RS Obsidian Black showroom view",
-        is_cover: true,
-        sort_order: 0,
-        created_at: "2026-02-13T10:00:00.000Z",
-      },
-      {
-        id: "demo-img-7",
-        car_id: "demo-porsche-911-gt3-rs",
-        image_url: "/images/car-porsche-interior.jpg",
-        storage_path: null,
-        alt_text: "Porsche 911 GT3 RS cockpit interior",
-        is_cover: false,
-        sort_order: 1,
-        created_at: "2026-02-13T10:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "demo-mercedes-amg-night",
-    slug: "mercedes-amg-gt-black-series-2023",
-    brand: "Mercedes-AMG",
-    name: "Mercedes-AMG GT Coupe",
-    model: "Night Edition",
-    year: 2023,
-    price: 168500,
-    currency: "USD",
-    fuel_type: "Hybrid",
-    transmission: "9-Speed AMG SPEEDSHIFT",
-    mileage: 5900,
-    mileage_unit: "km",
-    engine_capacity: "4.0L V8 Biturbo EQ Boost (577 HP)",
-    seating_capacity: 2,
-    exterior_details:
-      "Graphite Grey Magno, AMG Night Package II, Carbon Ceramic Braking System, Active Air Control System, Adaptive Multibeam LED.",
-    interior_details:
-      "Espresso & Obsidian Nappa Leather, Carbon Fiber Center Console, Burmester High-End Audio, Heated & Ventilated AMG Performance Seats.",
-    description:
-      "Curated Mercedes-AMG GT Night Edition presenting in museum-grade condition with complete factory maintenance records and full front-end PPF.",
-    status: "SOLD",
-    is_featured: false,
-    is_visible: true,
-    created_at: "2026-02-10T10:00:00.000Z",
-    updated_at: "2026-02-10T10:00:00.000Z",
-    car_images: [
-      {
-        id: "demo-img-8",
-        car_id: "demo-mercedes-amg-night",
-        image_url: "/images/car-mercedes-1.jpg",
-        storage_path: null,
-        alt_text: "Mercedes-AMG GT Night Edition exterior",
-        is_cover: true,
-        sort_order: 0,
-        created_at: "2026-02-10T10:00:00.000Z",
-      },
-      {
-        id: "demo-img-9",
-        car_id: "demo-mercedes-amg-night",
-        image_url: "/images/car-mercedes-interior.jpg",
-        storage_path: null,
-        alt_text: "Mercedes-AMG GT Night Edition interior",
-        is_cover: false,
-        sort_order: 1,
-        created_at: "2026-02-10T10:00:00.000Z",
-      },
-    ],
-  },
-  {
-    id: "demo-porsche-carrera-gts",
-    slug: "porsche-911-carrera-gts-2024",
-    brand: "Porsche",
-    name: "Porsche 911 Carrera GTS",
-    model: "T-Hybrid Coupe",
-    year: 2024,
-    price: 184000,
-    currency: "USD",
-    fuel_type: "Hybrid",
-    transmission: "8-Speed PDK Automatic",
-    mileage: 1150,
-    mileage_unit: "km",
-    engine_capacity: "3.6L eTurbo Flat-6 Hybrid (532 HP)",
-    seating_capacity: 4,
-    exterior_details:
-      "Chalk Grey Metallic, Center-Lock Spyder RS Wheels in Satin Black, SportDesign Package, Tinted HD-Matrix LED Headlights.",
-    interior_details:
-      "Saddle Brown Club Leather & Race-Tex Accents, GT Sport Steering Wheel, BOSE Surround Sound System, Surround View ParkAssist.",
-    description:
-      "Currently undergoing our 180-point Aurelia Master Technician certification and bespoke ceramic detailing prior to final showroom release.",
-    status: "NOT AVAILABLE",
-    is_featured: false,
-    is_visible: true,
-    created_at: "2026-02-08T10:00:00.000Z",
-    updated_at: "2026-02-08T10:00:00.000Z",
-    car_images: [
-      {
-        id: "demo-img-10",
-        car_id: "demo-porsche-carrera-gts",
-        image_url: "/images/car-porsche-1.jpg",
-        storage_path: null,
-        alt_text: "Porsche 911 Carrera GTS exterior",
-        is_cover: true,
-        sort_order: 0,
-        created_at: "2026-02-08T10:00:00.000Z",
-      },
-      {
-        id: "demo-img-11",
-        car_id: "demo-porsche-carrera-gts",
-        image_url: "/images/car-porsche-interior.jpg",
-        storage_path: null,
-        alt_text: "Porsche 911 Carrera GTS interior",
-        is_cover: false,
-        sort_order: 1,
-        created_at: "2026-02-08T10:00:00.000Z",
-      },
-    ],
-  },
-];
+export interface ShowroomCarSeed {
+  id: string;
+  slug: string;
+  brand: string;
+  name: string;
+  model: string;
+  folderName: string;
+  preferredCoverFile?: string;
+  description: string;
+  exterior_details?: string;
+  interior_details?: string;
+  status: Car["status"];
+  is_featured: boolean;
+  is_visible: boolean;
+  created_at: string;
+}
 
-export const TESTIMONIALS = [
+export const SHOWROOM_CAR_DEFINITIONS: ShowroomCarSeed[] = [
   {
-    id: "t1",
-    name: "Alexander Vance",
-    role: "Porsche 911 Turbo S Owner",
-    quote:
-      "From the initial WhatsApp walkthrough to private delivery in Beverly Hills, Aurelia Motors operated with the precision and discretion of a Swiss watchmaker.",
-    rating: 5,
+    id: "car-tata-nexon-sunroof",
+    slug: "tata-nexon-sunroof",
+    brand: "Tata",
+    name: "Tata Nexon",
+    model: "Sunroof Variant",
+    folderName: "Nexon",
+    preferredCoverFile: "Sunlit White Tata Nexon Front View.png",
+    description:
+      "Well-maintained Tata Nexon Sunroof variant available for self-drive rental. Enjoy a commanding SUV stance, electric sunroof, and comfortable highway cruising. Book now or message SAASTA on WhatsApp to check availability for your travel dates.",
+    exterior_details:
+      "White exterior finish, factory electric sunroof, LED DRLs, and high SUV ground clearance.",
+    status: "AVAILABLE",
+    is_featured: true,
+    is_visible: true,
+    created_at: "2026-12-08T10:05:00.000Z",
   },
   {
-    id: "t2",
-    name: "Victoria Sterling",
-    role: "Mercedes-AMG GT 63 S Owner",
-    quote:
-      "Every service record, paint meter reading, and provenance detail was transparently shared upfront. Easily the most refined dealership experience I have had.",
-    rating: 5,
+    id: "car-hyundai-i20-active-sport",
+    slug: "hyundai-i20-active-sport-top-model",
+    brand: "Hyundai",
+    name: "Hyundai i20 Active Sport",
+    model: "Top Model",
+    folderName: "Hundai I-20",
+    description:
+      "Hyundai i20 Active Sport Top Model ready for self-drive trips in and around Siliguri. Smooth handling, sporty crossover cladding, and comfortable cabin space for every journey.",
+    exterior_details:
+      "Crossover body cladding, silver roof rails, alloy wheels, and projector headlamps.",
+    status: "AVAILABLE",
+    is_featured: true,
+    is_visible: true,
+    created_at: "2026-12-08T10:04:00.000Z",
   },
   {
-    id: "t3",
-    name: "Marcus Chen",
-    role: "Collector & Repeat Client",
-    quote:
-      "Their team sourced an exact-spec coupe within ten days. Instant concierge responses on WhatsApp and zero hidden fees at signing.",
-    rating: 5,
+    id: "car-hyundai-i20-asta",
+    slug: "hyundai-i20-asta",
+    brand: "Hyundai",
+    name: "Hyundai i20 Asta",
+    model: "Asta",
+    folderName: "hubdai I-20 (white)",
+    description:
+      "Clean white Hyundai i20 Asta hatchback available for daily and outstation self-drive rentals. Ideal for city drives, business travel, and weekend getaways.",
+    exterior_details:
+      "Pearl white exterior, swept-back headlamps, and refined hatchback styling.",
+    status: "AVAILABLE",
+    is_featured: true,
+    is_visible: true,
+    created_at: "2026-12-08T10:03:00.000Z",
+  },
+  {
+    id: "car-renault-kwid",
+    slug: "renault-kwid",
+    brand: "Renault",
+    name: "Renault Kwid",
+    model: "Kwid",
+    folderName: "Quite",
+    description:
+      "Fuel-efficient Renault Kwid in metallic teal blue, built for effortless city driving and budget-friendly self-drive rentals. Message SAASTA on WhatsApp to reserve your dates.",
+    exterior_details:
+      "Metallic teal blue finish, SUV-inspired grille, and compact city footprint.",
+    status: "AVAILABLE",
+    is_featured: true,
+    is_visible: true,
+    created_at: "2026-12-08T10:02:00.000Z",
+  },
+  {
+    id: "car-tata-punch",
+    slug: "tata-punch",
+    brand: "Tata",
+    name: "Tata Punch",
+    model: "Punch",
+    folderName: "tata-punch",
+    description:
+      "Tata Punch micro-SUV in Daytona Grey available for self-drive rental. Elevated driving position, sturdy build quality, and five verified photographs in the gallery.",
+    exterior_details:
+      "Daytona Grey finish, split LED DRL signature, high ground clearance, and roof rails.",
+    status: "AVAILABLE",
+    is_featured: true,
+    is_visible: true,
+    created_at: "2026-12-08T10:01:00.000Z",
   },
 ];

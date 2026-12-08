@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import type { WebsiteSettings } from "@/types/database";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
-import { DemoModeBanner } from "./DemoModeBanner";
+import { FloatingWhatsApp } from "./FloatingWhatsApp";
 
 interface SiteChromeProps {
   settings: WebsiteSettings;
@@ -12,7 +12,7 @@ interface SiteChromeProps {
   children: React.ReactNode;
 }
 
-export function SiteChrome({ settings, isDemo, children }: SiteChromeProps) {
+export function SiteChrome({ settings, children }: SiteChromeProps) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
 
@@ -22,10 +22,10 @@ export function SiteChrome({ settings, isDemo, children }: SiteChromeProps) {
 
   return (
     <div className="flex min-h-screen flex-col bg-obsidian-900">
-      <DemoModeBanner visible={isDemo} />
       <Header settings={settings} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />
+      <FloatingWhatsApp whatsappNumber={settings.whatsapp_number} />
     </div>
   );
 }

@@ -25,22 +25,22 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: `${settings.showroom_name} | Luxury & Collector Car Showroom`,
-      template: `%s | ${settings.showroom_name}`,
+      default: "SAASTA SELFDRIVE CAR RENTAL SERVICE | Starting from ₹1,500 / Day",
+      template: "%s | SAASTA SELFDRIVE CAR RENTAL SERVICE",
     },
     description: settings.homepage_description,
     openGraph: {
-      title: `${settings.showroom_name} — ${settings.homepage_headline}`,
+      title: `SAASTA SELFDRIVE CAR RENTAL SERVICE — ${settings.homepage_headline}`,
       description: settings.homepage_description,
       type: "website",
-      locale: "en_US",
-      siteName: settings.showroom_name,
+      locale: "en_IN",
+      siteName: "SAASTA SELFDRIVE CAR RENTAL SERVICE",
       images: [
         {
-          url: "/images/hero-car.jpg",
+          url: "/images/Nexon/Sunlit White Tata Nexon Front View.png",
           width: 1200,
           height: 675,
-          alt: settings.showroom_name,
+          alt: "SAASTA SELFDRIVE CAR RENTAL SERVICE",
         },
       ],
     },
