@@ -1,18 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
   CalendarCheck,
   ChevronDown,
   MessageCircle,
+  Phone,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
 import type { WebsiteSettings } from "@/types/database";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { buildGeneralWhatsAppUrl, buildTelHref } from "@/lib/whatsapp";
 import { triggerBookingFormModal } from "@/components/contact/GoogleEnquiryForm";
 
 interface HeroSectionProps {
@@ -20,10 +20,8 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ settings }: HeroSectionProps) {
-  const whatsappHref = buildGeneralWhatsAppUrl(
-    settings.whatsapp_number,
-    "Hello SAASTA, I am interested in booking a self-drive car. Please share the available vehicles and rental prices."
-  );
+  const whatsappHref = buildGeneralWhatsAppUrl(settings.whatsapp_number);
+  const telHref = buildTelHref(settings.phone_number || settings.whatsapp_number);
 
   return (
     <section className="relative flex min-h-[86vh] items-center overflow-hidden bg-[#080808]">
@@ -87,32 +85,44 @@ export function HeroSection({ settings }: HeroSectionProps) {
           </div>
 
           {/* Hero Action Buttons */}
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            {/* PRIMARY: BOOK YOUR CAR */}
             <button
               type="button"
               onClick={triggerBookingFormModal}
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gold-gradient px-7 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#080808] shadow-gold transition-transform duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-gold-gradient px-7 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#080808] shadow-gold transition-all duration-250 hover:scale-[1.02] hover:brightness-105 hover:shadow-[0_12px_36px_-6px_rgba(217,187,98,0.5)] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#EFE09B]"
             >
               <CalendarCheck className="h-4 w-4" />
               <span>BOOK YOUR CAR</span>
             </button>
 
-            <Link
-              href="/cars"
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/25 bg-[#080808]/75 px-7 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-all hover:border-[#D9BB62] hover:bg-[#151515]"
+            {/* SECONDARY: EXPLORE AVAILABLE CARS (smooth scroll to Available Cars section) */}
+            <a
+              href="#featured"
+              className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D9BB62]/70 bg-[#080808]/75 px-6 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-white backdrop-blur-md transition-all duration-250 hover:scale-[1.02] hover:border-[#D9BB62] hover:bg-[#151515] hover:text-[#EFE09B] hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-[#D9BB62]/60"
             >
               <span>EXPLORE AVAILABLE CARS</span>
-              <ArrowRight className="h-4 w-4 text-[#D9BB62]" />
-            </Link>
+              <ArrowRight className="h-4 w-4 text-[#D9BB62] transition-transform duration-250 group-hover:translate-x-1" />
+            </a>
 
+            {/* ADDITIONAL: WHATSAPP US */}
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D9BB62]/50 bg-[#080808]/75 px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#D9BB62] backdrop-blur-md transition-all hover:border-[#D9BB62] hover:bg-[#151515]"
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D9BB62]/60 bg-[#080808]/75 px-6 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#D9BB62] backdrop-blur-md transition-all duration-250 hover:scale-[1.02] hover:border-[#D9BB62] hover:bg-[#151515] hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-[#D9BB62]/60"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WHATSAPP US</span>
+            </a>
+
+            {/* ADDITIONAL: CALL NOW */}
+            <a
+              href={telHref}
+              className="inline-flex items-center justify-center gap-2.5 rounded-xl border border-[#D9BB62]/60 bg-[#080808]/75 px-6 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-[#D9BB62] backdrop-blur-md transition-all duration-250 hover:scale-[1.02] hover:border-[#D9BB62] hover:bg-[#151515] hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-[#D9BB62]/60"
+            >
+              <Phone className="h-4 w-4" />
+              <span>CALL NOW</span>
             </a>
           </div>
         </motion.div>

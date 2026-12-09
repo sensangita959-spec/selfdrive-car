@@ -5,9 +5,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
 import type { WebsiteSettings } from "@/types/database";
 import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface HeaderProps {
   settings: WebsiteSettings;
@@ -23,10 +24,11 @@ const NAV_ITEMS = [
 export function Header({ settings }: HeaderProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const { theme, mounted, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Hidden 7-click-within-5s admin shortcut trigger (persists across route changes)
+  // Hidden 7-click-within-5s admin shortcut trigger
   const clickTimestampsRef = useRef<number[]>([]);
 
   useEffect(() => {
@@ -66,29 +68,31 @@ export function Header({ settings }: HeaderProps) {
       ? "SAASTA"
       : settings.showroom_name;
 
-  const whatsappHref = buildGeneralWhatsAppUrl(
-    settings.whatsapp_number,
-    "Hello SAASTA, I am interested in booking a self-drive car. Please share the available vehicles and rental prices."
-  );
+  const whatsappHref = buildGeneralWhatsAppUrl(settings.whatsapp_number);
+  const isLight = mounted && theme === "light";
+  const themeTooltip = isLight ? "Switch to Dark Mode" : "Switch to Light Mode";
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
+      style={{
+        backgroundColor: scrolled ? "var(--header-scrolled)" : "var(--header-bg)",
+      }}
+      className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#D9BB62]/25 bg-[#080808]/95 shadow-lg backdrop-blur-xl"
-          : "border-b border-white/[0.08] bg-[#080808]/85 backdrop-blur-md"
+          ? "border-[var(--border-gold)] shadow-lg"
+          : "border-[var(--border-subtle)]"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo (Normal click -> Home, 7 clicks within 5s -> Admin Login) */}
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* LEFT: SAASTA LOGO */}
         <Link
           href="/"
           onClick={handleLogoClick}
-          className="group flex select-none items-center gap-3 touch-manipulation focus:outline-none"
+          className="group flex min-w-0 select-none items-center gap-2.5 touch-manipulation focus:outline-none sm:gap-3"
           aria-label={`${brandTitle} Selfdrive Car Rental Service Home`}
         >
           {settings.logo_url ? (
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-[#D9BB62]/40 bg-[#151515]">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-[var(--border-gold)] bg-[var(--bg-secondary)]">
               <Image
                 src={settings.logo_url}
                 alt={brandTitle}
@@ -98,7 +102,7 @@ export function Header({ settings }: HeaderProps) {
               />
             </div>
           ) : (
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#D9BB62]/50 bg-gradient-to-br from-[#151515] to-[#080808] shadow-[0_0_20px_rgba(217,187,98,0.18)] transition-transform duration-200 group-hover:scale-105">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#D9BB62]/55 bg-gradient-to-br from-[#151515] to-[#080808] shadow-[0_0_20px_rgba(217,187,98,0.18)] transition-transform duration-200 group-hover:scale-105">
               <svg
                 viewBox="0 0 36 36"
                 fill="none"
@@ -119,18 +123,18 @@ export function Header({ settings }: HeaderProps) {
               </svg>
             </div>
           )}
-          <div className="flex flex-col">
-            <span className="font-display text-lg font-semibold tracking-[0.22em] text-white transition-colors group-hover:text-[#D9BB62] sm:text-xl">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-display text-lg font-semibold tracking-[0.2em] text-[var(--text-primary)] transition-colors group-hover:text-[var(--gold-accent)] sm:text-xl">
               {brandTitle}
             </span>
-            <span className="text-[9px] uppercase tracking-[0.24em] text-[#D9BB62] sm:text-[10px]">
+            <span className="truncate text-[8px] uppercase tracking-[0.2em] text-[var(--gold-accent)] sm:text-[10px]">
               SELFDRIVE CAR RENTAL SERVICE
             </span>
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Main Navigation">
+        {/* CENTER: Desktop Navigation */}
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main Navigation">
           {NAV_ITEMS.map((item) => {
             const active =
               item.href === "/"
@@ -141,7 +145,9 @@ export function Header({ settings }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={`relative py-1 text-sm font-medium tracking-wide transition-colors ${
-                  active ? "text-[#D9BB62]" : "text-[#D6D6D6] hover:text-white"
+                  active
+                    ? "text-[var(--gold-accent)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {item.label}
@@ -156,22 +162,39 @@ export function Header({ settings }: HeaderProps) {
           })}
         </nav>
 
-        {/* Desktop WhatsApp Concierge CTA & Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        {/* RIGHT: Theme Toggle + WhatsApp Concierge + Mobile Hamburger */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          {/* Dark/Light Mode Toggle (immediately before WhatsApp Concierge) */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={themeTooltip}
+            aria-label={themeTooltip}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-gold)] bg-[var(--bg-secondary)] text-[var(--gold-accent)] transition-all duration-200 hover:scale-105 hover:shadow-gold focus:outline-none focus:ring-2 focus:ring-[#D9BB62]/50"
+          >
+            {isLight ? (
+              <Sun className="h-4 w-4 transition-transform duration-200" />
+            ) : (
+              <Moon className="h-4 w-4 transition-transform duration-200" />
+            )}
+          </button>
+
+          {/* Desktop WhatsApp Concierge */}
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#080808] shadow-gold transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-gold-gradient px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#080808] shadow-gold transition-all duration-200 hover:scale-[1.02] hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-[#D9BB62]/60 sm:inline-flex"
           >
             <MessageCircle className="h-4 w-4" />
             <span>WhatsApp Concierge</span>
           </a>
 
+          {/* Mobile Hamburger */}
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-white transition hover:border-[#D9BB62]/60 lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition hover:border-[var(--border-gold)] lg:hidden"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
           >
@@ -188,7 +211,7 @@ export function Header({ settings }: HeaderProps) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-white/10 bg-[#080808]/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-main)]/95 backdrop-blur-xl lg:hidden"
           >
             <div className="space-y-2 px-4 py-5">
               {NAV_ITEMS.map((item) => {
@@ -202,8 +225,8 @@ export function Header({ settings }: HeaderProps) {
                     href={item.href}
                     className={`block rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                       active
-                        ? "border border-[#D9BB62]/40 bg-[#D9BB62]/10 text-[#D9BB62]"
-                        : "text-[#D6D6D6] hover:bg-white/[0.05] hover:text-white"
+                        ? "border border-[var(--border-gold)] bg-[#D9BB62]/15 text-[var(--gold-accent)]"
+                        : "text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {item.label}

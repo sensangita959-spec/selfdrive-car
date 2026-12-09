@@ -9,6 +9,7 @@ import {
   Fuel,
   Gauge,
   MessageCircle,
+  Phone,
   Settings2,
   ShieldCheck,
   Users,
@@ -17,7 +18,7 @@ import { getPublicCarBySlugOrId, getPublicCars, getWebsiteSettings } from "@/lib
 import { AvailabilityBadge } from "@/components/cars/AvailabilityBadge";
 import { CarGallery } from "@/components/cars/CarGallery";
 import { CarCard } from "@/components/cars/CarCard";
-import { buildCarWhatsAppUrl, formatCurrency, formatMileage } from "@/lib/whatsapp";
+import { buildCarWhatsAppUrl, buildTelHref, formatCurrency, formatMileage } from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -64,6 +65,7 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
   const isAvailable = car.status === "AVAILABLE";
   const whatsappUrl = buildCarWhatsAppUrl(settings.whatsapp_number, car);
+  const telHref = buildTelHref(settings.phone_number || settings.whatsapp_number);
 
   const relatedCars = allCars
     .filter((c) => c.id !== car.id && c.status === "AVAILABLE")
@@ -101,11 +103,11 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
   ];
 
   return (
-    <div className="bg-[#080808] py-12 sm:py-16">
+    <div className="bg-[var(--bg-main)] py-12 transition-colors duration-250 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/cars"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#B8B8B8] transition hover:text-[#D9BB62]"
+          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)] transition hover:text-[var(--gold-accent)]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Available Cars</span>
@@ -117,38 +119,38 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="sticky top-28 rounded-2xl border border-white/10 bg-[#151515] p-7 shadow-card sm:p-8">
+            <div className="sticky top-28 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 shadow-card sm:p-8">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9BB62]">
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--gold-accent)]">
                   {car.brand}
                   {car.year ? ` • ${car.year}` : ""}
                 </span>
                 <AvailabilityBadge status={car.status} size="md" />
               </div>
 
-              <h1 className="mt-3 font-display text-3xl font-semibold text-white sm:text-4xl">
+              <h1 className="mt-3 font-display text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
                 {car.name}
               </h1>
-              <p className="mt-1 text-base text-[#B8B8B8]">{car.model}</p>
+              <p className="mt-1 text-base text-[var(--text-secondary)]">{car.model}</p>
 
-              <div className="mt-6 border-y border-white/10 py-5">
+              <div className="mt-6 border-y border-[var(--border-subtle)] py-5">
                 {car.price != null ? (
                   <>
-                    <div className="text-xs uppercase tracking-[0.18em] text-[#B8B8B8]">
+                    <div className="text-xs uppercase tracking-[0.18em] text-[var(--text-secondary)]">
                       Self-Drive Rental Rate
                     </div>
                     <div className="mt-1 flex items-baseline gap-2">
-                      <span className="text-3xl font-semibold text-[#D9BB62] sm:text-4xl">
+                      <span className="text-3xl font-semibold text-[var(--gold-accent)] sm:text-4xl">
                         {formatCurrency(car.price, car.currency)}
                       </span>
-                      <span className="text-xs uppercase tracking-wider text-[#B8B8B8]">
+                      <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
                         / day
                       </span>
                     </div>
                   </>
                 ) : (
-                  <div className="text-sm font-medium text-[#D9BB62]">
-                    Rentals starting from ₹1,500 / day — Message SAASTA on WhatsApp for exact trip rates.
+                  <div className="text-sm font-medium text-[var(--gold-accent)]">
+                    Rentals starting from ₹1,500 / day — Message or call SAASTA for exact trip rates.
                   </div>
                 )}
               </div>
@@ -160,20 +162,27 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                       href={whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gold-gradient px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#080808] shadow-gold transition-transform duration-200 hover:-translate-y-0.5"
+                      className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-gold-gradient px-6 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#080808] shadow-gold transition-all duration-250 hover:-translate-y-0.5 hover:scale-[1.01]"
                     >
                       <MessageCircle className="h-5 w-5" />
                       <span>Book on WhatsApp</span>
                     </a>
+                    <a
+                      href={telHref}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-gold)] bg-[var(--bg-secondary)] px-6 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--gold-accent)] transition hover:scale-[1.01]"
+                    >
+                      <Phone className="h-4 w-4" />
+                      <span>Call Now: {settings.whatsapp_number}</span>
+                    </a>
                     <Link
                       href="/#enquiry-section"
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-white transition hover:border-[#D9BB62]/60"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-6 py-3.5 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--border-gold)]"
                     >
-                      <FileText className="h-4 w-4 text-[#D9BB62]" />
+                      <FileText className="h-4 w-4 text-[var(--gold-accent)]" />
                       <span>Open Booking Enquiry Form</span>
                     </Link>
-                    <p className="text-center text-xs leading-relaxed text-[#B8B8B8]">
-                      Official WhatsApp: {settings.whatsapp_number}. Booking confirmation is finalized directly with our rental team.
+                    <p className="text-center text-xs leading-relaxed text-[var(--text-secondary)]">
+                      Official WhatsApp &amp; Call: {settings.whatsapp_number}. Booking confirmation is finalized directly with our rental team.
                     </p>
                   </>
                 ) : (
@@ -193,11 +202,11 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-7">
-            <section className="rounded-2xl border border-white/10 bg-[#151515] p-7 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-white sm:text-3xl">
+            <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 shadow-card sm:p-8">
+              <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                 Rental Overview
               </h2>
-              <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[#D6D6D6]">
+              <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-[var(--text-body)]">
                 {car.description}
               </p>
             </section>
@@ -205,22 +214,22 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
             {(car.exterior_details || car.interior_details) && (
               <div className="grid gap-6 sm:grid-cols-2">
                 {car.exterior_details && (
-                  <section className="rounded-2xl border border-white/10 bg-[#151515] p-7">
-                    <h3 className="font-display text-xl font-semibold text-[#D9BB62]">
+                  <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 shadow-card">
+                    <h3 className="font-display text-xl font-semibold text-[var(--gold-accent)]">
                       Exterior Highlights
                     </h3>
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#D6D6D6]">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--text-body)]">
                       {car.exterior_details}
                     </p>
                   </section>
                 )}
 
                 {car.interior_details && (
-                  <section className="rounded-2xl border border-white/10 bg-[#151515] p-7">
-                    <h3 className="font-display text-xl font-semibold text-[#D9BB62]">
+                  <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 shadow-card">
+                    <h3 className="font-display text-xl font-semibold text-[var(--gold-accent)]">
                       Interior Highlights
                     </h3>
-                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#D6D6D6]">
+                    <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-[var(--text-body)]">
                       {car.interior_details}
                     </p>
                   </section>
@@ -230,11 +239,11 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
           </div>
 
           <div className="lg:col-span-5">
-            <section className="rounded-2xl border border-white/10 bg-[#151515] p-7 sm:p-8">
-              <h2 className="font-display text-2xl font-semibold text-white">
+            <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-7 shadow-card sm:p-8">
+              <h2 className="font-display text-2xl font-semibold text-[var(--text-primary)]">
                 Vehicle Information
               </h2>
-              <dl className="mt-6 divide-y divide-white/10">
+              <dl className="mt-6 divide-y divide-[var(--border-subtle)]">
                 {specs.map((spec) => {
                   const Icon = spec.icon;
                   return (
@@ -242,20 +251,20 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
                       key={spec.label}
                       className="flex items-center justify-between gap-4 py-3.5 text-sm"
                     >
-                      <dt className="flex items-center gap-2.5 text-[#B8B8B8]">
-                        <Icon className="h-4 w-4 text-[#D9BB62]" />
+                      <dt className="flex items-center gap-2.5 text-[var(--text-secondary)]">
+                        <Icon className="h-4 w-4 text-[var(--gold-accent)]" />
                         <span>{spec.label}</span>
                       </dt>
-                      <dd className="text-right font-medium text-white">{spec.value}</dd>
+                      <dd className="text-right font-medium text-[var(--text-primary)]">{spec.value}</dd>
                     </div>
                   );
                 })}
                 <div className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                  <dt className="flex items-center gap-2.5 text-[#B8B8B8]">
-                    <ShieldCheck className="h-4 w-4 text-[#D9BB62]" />
+                  <dt className="flex items-center gap-2.5 text-[var(--text-secondary)]">
+                    <ShieldCheck className="h-4 w-4 text-[var(--gold-accent)]" />
                     <span>Gallery Photos</span>
                   </dt>
-                  <dd className="text-right font-medium text-white">
+                  <dd className="text-right font-medium text-[var(--text-primary)]">
                     {car.car_images?.length ?? 0} Photos
                   </dd>
                 </div>
@@ -265,19 +274,19 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
         </div>
 
         {relatedCars.length > 0 && (
-          <section className="mt-20 border-t border-white/10 pt-16">
+          <section className="mt-20 border-t border-[var(--border-subtle)] pt-16">
             <div className="flex items-end justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9BB62]">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--gold-accent)]">
                   More Rental Options
                 </p>
-                <h2 className="mt-1 font-display text-3xl font-semibold text-white">
+                <h2 className="mt-1 font-display text-3xl font-semibold text-[var(--text-primary)]">
                   Other Available Cars
                 </h2>
               </div>
               <Link
                 href="/cars"
-                className="text-sm font-medium text-[#D9BB62] hover:text-[#EFE09B]"
+                className="text-sm font-medium text-[var(--gold-accent)] hover:underline"
               >
                 View Full Collection →
               </Link>

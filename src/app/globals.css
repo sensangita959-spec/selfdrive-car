@@ -4,57 +4,73 @@
 
 :root {
   color-scheme: dark;
+  --bg-main: #080808;
+  --bg-secondary: #151515;
+  --bg-card: #181818;
+  --bg-card-hover: #202024;
+  --bg-input: #080808;
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --text-body: #d6d6d6;
+  --gold-accent: #d9bb62;
+  --gold-soft: #efe09b;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-gold: rgba(217, 187, 98, 0.42);
+  --header-bg: rgba(8, 8, 8, 0.88);
+  --header-scrolled: rgba(8, 8, 8, 0.96);
+}
+
+html.light {
+  color-scheme: light;
+  --bg-main: #f8f8f5;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fcfbf7;
+  --bg-input: #f3f1eb;
+  --text-primary: #181818;
+  --text-secondary: #666666;
+  --text-body: #333333;
+  --gold-accent: #b89535;
+  --gold-soft: #9e7d22;
+  --border-subtle: #e5e0d4;
+  --border-gold: rgba(184, 149, 53, 0.45);
+  --header-bg: rgba(248, 248, 245, 0.92);
+  --header-scrolled: rgba(255, 255, 255, 0.97);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #0b0b0e;
-  color: #f7f5ee;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
 }
 
 body {
-  background-color: #0b0b0e;
-  color: #f7f5ee;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::selection {
-  background-color: rgba(201, 168, 76, 0.35);
-  color: #fdfcf9;
+  background-color: rgba(217, 187, 98, 0.35);
+  color: var(--text-primary);
 }
 
-/* Luxury thin scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0b0e;
+  background: var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #272730;
+  background: #3a3a42;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c9a84c;
-}
-
-@layer utilities {
-  .text-gold-gradient {
-    background: linear-gradient(135deg, #f3df9b 0%, #c9a84c 52%, #a67f28 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .luxury-border {
-    border: 1px solid rgba(255, 255, 255, 0.08);
-  }
-
-  .luxury-gold-border {
-    border: 1px solid rgba(201, 168, 76, 0.32);
-  }
+  background: var(--gold-accent);
 }

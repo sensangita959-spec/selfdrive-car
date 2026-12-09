@@ -50,16 +50,16 @@ export function GoogleEnquiryForm() {
   return (
     <>
       {/* Compact Premium Enquiry Card */}
-      <div className="mx-auto max-w-lg rounded-2xl border border-[#D9BB62]/45 bg-[#080808] p-8 text-center shadow-card transition-all duration-300 hover:border-[#D9BB62]/80 sm:p-10">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#D9BB62]/45 bg-[#D9BB62]/10 text-[#D9BB62] shadow-[0_0_24px_rgba(217,187,98,0.18)]">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[var(--border-gold)] bg-[var(--bg-card)] p-8 text-center shadow-card transition-all duration-300 hover:border-[#D9BB62] sm:p-10">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border-gold)] bg-[#D9BB62]/15 text-[var(--gold-accent)] shadow-[0_0_24px_rgba(217,187,98,0.18)]">
           <CalendarCheck className="h-7 w-7" />
         </div>
 
-        <h3 className="mt-5 font-display text-3xl font-semibold text-white sm:text-4xl">
+        <h3 className="mt-5 font-display text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
           Ready to Book Your Ride?
         </h3>
 
-        <p className="mt-3 text-sm leading-relaxed text-[#B8B8B8] sm:text-base">
+        <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
           Send us your rental enquiry and book your preferred car.
         </p>
 
@@ -67,13 +67,13 @@ export function GoogleEnquiryForm() {
           <button
             type="button"
             onClick={handleOpenModal}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient px-7 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-obsidian-950 shadow-gold transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold-gradient px-7 py-4 text-sm font-semibold uppercase tracking-[0.16em] text-[#080808] shadow-gold transition-all duration-250 hover:-translate-y-0.5 hover:scale-[1.02] sm:w-auto"
           >
             <span>OPEN BOOKING FORM</span>
           </button>
         </div>
 
-        <p className="mt-4 text-xs uppercase tracking-[0.18em] text-gold-400/80">
+        <p className="mt-4 text-xs uppercase tracking-[0.18em] text-[var(--gold-accent)]">
           Quick and Easy Booking Enquiry
         </p>
       </div>

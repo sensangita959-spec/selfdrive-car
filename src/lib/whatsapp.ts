@@ -1,7 +1,8 @@
 import type { Car } from "@/types/database";
 
-export const OFFICIAL_WHATSAPP_NUMBER = "+91 90153 46869";
-export const OFFICIAL_WHATSAPP_DIGITS = "919015346869";
+export const OFFICIAL_WHATSAPP_NUMBER = "+91 9239132843";
+export const OFFICIAL_WHATSAPP_DIGITS = "919239132843";
+export const OFFICIAL_TEL_HREF = "tel:+919239132843";
 
 export const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSfqv4vm6pF1GOgpvsMwC8vdrQMREWNHtIAGirfTsht_itzioA/viewform?usp=hero";
@@ -11,7 +12,14 @@ export const GOOGLE_FORM_EMBED_URL =
 
 export function sanitizeWhatsAppNumber(phone: string): string {
   const digits = phone.replace(/[^\d]/g, "");
-  return digits || OFFICIAL_WHATSAPP_DIGITS;
+  if (!digits) return OFFICIAL_WHATSAPP_DIGITS;
+  if (digits.length === 10) return `91${digits}`;
+  return digits;
+}
+
+export function buildTelHref(phone: string): string {
+  const digits = sanitizeWhatsAppNumber(phone);
+  return `tel:+${digits}`;
 }
 
 export function formatCurrency(price: number, currency = "INR"): string {
@@ -47,7 +55,7 @@ export function buildCarWhatsAppUrl(
 ): string {
   const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
   const label = getCarWhatsAppLabel(car);
-  const message = `Hello SAASTA, I am interested in booking ${label} for self-drive rental. Please share availability and rental price.`;
+  const message = `Hello SAASTA, I am interested in renting ${label}. Please share the available dates, rental price and booking details.`;
 
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
@@ -59,6 +67,6 @@ export function buildGeneralWhatsAppUrl(
   const cleanNumber = sanitizeWhatsAppNumber(whatsappNumber);
   const text =
     customMessage ||
-    "Hello SAASTA, I am interested in booking a self-drive car. Please share the available vehicles and rental prices.";
+    "Hello SAASTA, I am interested in renting a self-drive car. Please share the available cars, rental prices and booking details.";
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
 }

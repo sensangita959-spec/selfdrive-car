@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { getWebsiteSettings } from "@/lib/data";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 const displayFont = Cormorant_Garamond({
   subsets: ["latin"],
@@ -18,9 +19,27 @@ const sansFont = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    var t = localStorage.getItem('saasta-theme');
+    var root = document.documentElement;
+    if (t === 'light') {
+      root.classList.add('light');
+      root.classList.remove('dark');
+      root.style.colorScheme = 'light';
+    } else {
+      root.classList.add('dark');
+      root.classList.remove('light');
+      root.style.colorScheme = 'dark';
+    }
+  } catch (e) {}
+})();
+`;
+
 export async function generateMetadata(): Promise<Metadata> {
   const { data: settings } = await getWebsiteSettings();
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.saastaselfdrive.com";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -57,11 +76,20 @@ export default async function RootLayout({
   const { data: settings, isDemo } = await getWebsiteSettings();
 
   return (
-    <html lang="en" className={`${displayFont.variable} ${sansFont.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${displayFont.variable} ${sansFont.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen antialiased">
-        <SiteChrome settings={settings} isDemo={isDemo}>
-          {children}
-        </SiteChrome>
+        <ThemeProvider>
+          <SiteChrome settings={settings} isDemo={isDemo}>
+            {children}
+          </SiteChrome>
+        </ThemeProvider>
       </body>
     </html>
   );

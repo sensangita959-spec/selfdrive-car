@@ -105,16 +105,16 @@ export function CarCatalogClient({
   return (
     <div className="space-y-8">
       {/* Search + Sort + Mobile Toggle Bar */}
-      <div className="rounded-2xl border border-white/10 bg-obsidian-850/90 p-5">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 shadow-card">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-400" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--gold-accent)]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by car name, brand, or variant (e.g. Nexon, i20, Kwid, Punch)..."
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 py-3 pl-11 pr-4 text-sm text-ivory-50 placeholder:text-ivory-300/40 focus:border-gold-500 focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] py-3 pl-11 pr-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:border-[#D9BB62] focus:outline-none"
             />
           </div>
 
@@ -150,18 +150,18 @@ export function CarCatalogClient({
 
         {/* Filter Controls */}
         <div
-          className={`mt-5 grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2 lg:grid-cols-4 ${
+          className={`mt-5 grid gap-4 border-t border-[var(--border-subtle)] pt-5 sm:grid-cols-2 lg:grid-cols-4 ${
             showMobileFilters ? "grid" : "hidden lg:grid"
           }`}
         >
           <div>
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
+            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
               Brand
             </label>
             <select
               value={brand}
               onChange={(e) => setBrand(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#D9BB62] focus:outline-none"
             >
               <option value="ALL">All Brands</option>
               {brands.map((b) => (
@@ -173,13 +173,13 @@ export function CarCatalogClient({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-ivory-300/70">
+            <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-secondary)]">
               Availability
             </label>
             <select
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
-              className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-3 py-2.5 text-sm text-ivory-50 focus:border-gold-500 focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-input)] px-3 py-2.5 text-sm text-[var(--text-primary)] focus:border-[#D9BB62] focus:outline-none"
             >
               <option value="ALL">All Statuses</option>
               <option value="AVAILABLE">Available</option>
@@ -231,9 +231,9 @@ export function CarCatalogClient({
       </div>
 
       {/* Results Summary */}
-      <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-ivory-300/80">
+      <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--text-secondary)]">
         <p>
-          Showing <span className="font-semibold text-gold-300">{filteredCars.length}</span>{" "}
+          Showing <span className="font-semibold text-[var(--gold-accent)]">{filteredCars.length}</span>{" "}
           of {cars.length} rental vehicles
         </p>
 

@@ -6,7 +6,7 @@ import {
   BUSINESS_MAPS_EMBED_URL,
   BUSINESS_MAPS_SHARE_URL,
 } from "@/lib/demo-data";
-import { buildGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { buildGeneralWhatsAppUrl, buildTelHref } from "@/lib/whatsapp";
 
 interface FooterProps {
   settings: WebsiteSettings;
@@ -14,6 +14,7 @@ interface FooterProps {
 
 export function Footer({ settings }: FooterProps) {
   const whatsappHref = buildGeneralWhatsAppUrl(settings.whatsapp_number);
+  const telHref = buildTelHref(settings.phone_number || settings.whatsapp_number);
   const directionsUrl = settings.google_maps_url || BUSINESS_MAPS_SHARE_URL;
   const displayAddress =
     settings.address || `${BUSINESS_LOCATION_NAME}, Siliguri, West Bengal`;
@@ -92,18 +93,15 @@ export function Footer({ settings }: FooterProps) {
           </div>
 
           {/* C. CONTACT & E. OPERATING HOURS */}
-          <div className="space-y-7 lg:col-span-3">
+          <div className="space-y-6 lg:col-span-3">
             <div>
               <h3 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D9BB62]">
                 Contact
               </h3>
-              <ul className="mt-5 space-y-3.5 text-sm">
+              <ul className="mt-4 space-y-3 text-sm">
                 <li className="flex items-start gap-3">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#D9BB62]" />
-                  <a
-                    href={`tel:${settings.whatsapp_number.replace(/[^\d+]/g, "")}`}
-                    className="text-white transition hover:text-[#D9BB62]"
-                  >
+                  <a href={telHref} className="text-white transition hover:text-[#D9BB62]">
                     {settings.whatsapp_number}
                   </a>
                 </li>
@@ -119,6 +117,25 @@ export function Footer({ settings }: FooterProps) {
                   </a>
                 </li>
               </ul>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                <a
+                  href={telHref}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#D9BB62]/60 bg-[#042038] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#D9BB62] transition hover:bg-[#D9BB62] hover:text-[#080808]"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>CALL NOW</span>
+                </a>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-gold-gradient px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#080808] transition hover:opacity-95"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>WHATSAPP</span>
+                </a>
+              </div>
             </div>
 
             <div className="border-t border-white/15 pt-5">
@@ -127,9 +144,7 @@ export function Footer({ settings }: FooterProps) {
               </h3>
               <div className="mt-3 flex items-start gap-3 text-sm text-[#D6D6D6]">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#D9BB62]" />
-                <p>
-                  {settings.opening_hours || "Contact us for booking availability."}
-                </p>
+                <p>{settings.opening_hours || "Contact us for booking availability."}</p>
               </div>
             </div>
           </div>

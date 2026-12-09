@@ -21,7 +21,7 @@ export function SiteChrome({ settings, children }: SiteChromeProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-obsidian-900">
+    <div className="flex min-h-screen flex-col bg-[var(--bg-main)] text-[var(--text-primary)] transition-colors duration-250">
       <Header settings={settings} />
       <main className="flex-1">{children}</main>
       <Footer settings={settings} />

@@ -46,7 +46,7 @@ export function CarCard({ car, whatsappNumber, index = 0 }: CarCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.25) }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#151515] shadow-card transition-all duration-300 hover:border-[#D9BB62]/55 hover:bg-[#19191D]"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-card transition-all duration-300 hover:border-[var(--border-gold)] hover:bg-[var(--bg-card-hover)]"
     >
       {/* Vehicle Image */}
       <Link
@@ -63,7 +63,7 @@ export function CarCard({ car, whatsappNumber, index = 0 }: CarCardProps) {
           }}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/90 via-[#080808]/15 to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/85 via-[#080808]/10 to-transparent" />
 
         <div className="absolute left-3.5 top-3.5 flex flex-wrap items-center gap-2">
           <AvailabilityBadge status={car.status} />
@@ -75,7 +75,7 @@ export function CarCard({ car, whatsappNumber, index = 0 }: CarCardProps) {
         </div>
 
         {imageCount > 0 && (
-          <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080808]/75 px-2.5 py-1 text-[11px] font-medium text-[#D6D6D6] backdrop-blur-md">
+          <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#080808]/80 px-2.5 py-1 text-[11px] font-medium text-[#D6D6D6] backdrop-blur-md">
             <Images className="h-3.5 w-3.5 text-[#D9BB62]" />
             {imageCount} {imageCount === 1 ? "Photo" : "Photos"}
           </div>
@@ -84,69 +84,69 @@ export function CarCard({ car, whatsappNumber, index = 0 }: CarCardProps) {
 
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-6">
-        <div className="mb-1 flex items-center justify-between gap-2 text-xs uppercase tracking-[0.18em] text-[#D9BB62]">
+        <div className="mb-1 flex items-center justify-between gap-2 text-xs uppercase tracking-[0.18em] text-[var(--gold-accent)]">
           <span>{car.brand}</span>
           {car.year ? (
-            <span className="text-[#B8B8B8]">{car.year}</span>
+            <span className="text-[var(--text-secondary)]">{car.year}</span>
           ) : null}
         </div>
 
         <Link href={`/cars/${car.slug}`} className="group/title">
-          <h3 className="font-display text-2xl font-semibold tracking-wide text-white transition-colors group-hover/title:text-[#D9BB62]">
+          <h3 className="font-display text-2xl font-semibold tracking-wide text-[var(--text-primary)] transition-colors group-hover/title:text-[var(--gold-accent)]">
             {car.name}
           </h3>
-          <p className="mt-0.5 text-sm font-medium text-[#B8B8B8]">
+          <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
             {car.model}
           </p>
         </Link>
 
         {car.price != null ? (
           <div className="mt-4 flex items-baseline gap-1.5">
-            <span className="text-2xl font-semibold tracking-tight text-[#D9BB62]">
+            <span className="text-2xl font-semibold tracking-tight text-[var(--gold-accent)]">
               {formatCurrency(car.price, car.currency)}
             </span>
-            <span className="text-xs uppercase tracking-wider text-[#B8B8B8]">
+            <span className="text-xs uppercase tracking-wider text-[var(--text-secondary)]">
               / day
             </span>
           </div>
         ) : (
-          <div className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[#D9BB62]">
+          <div className="mt-4 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--gold-accent)]">
             Starting from ₹1,500 / day • Enquire for Quote
           </div>
         )}
 
-        {/* Rental Specs Row (shown when verified specs exist) */}
+        {/* Rental Specs Row */}
         {hasRentalSpecs && (
-          <div className="mt-5 grid grid-cols-3 gap-2 border-y border-white/10 py-3.5 text-xs text-[#D6D6D6]">
+          <div className="mt-5 grid grid-cols-3 gap-2 border-y border-[var(--border-subtle)] py-3.5 text-xs text-[var(--text-body)]">
             {car.fuel_type && (
               <div className="flex items-center gap-1.5 truncate" title={car.fuel_type}>
-                <Fuel className="h-3.5 w-3.5 shrink-0 text-[#D9BB62]" />
+                <Fuel className="h-3.5 w-3.5 shrink-0 text-[var(--gold-accent)]" />
                 <span className="truncate">{car.fuel_type}</span>
               </div>
             )}
             {car.transmission && (
               <div className="flex items-center gap-1.5 truncate" title={car.transmission}>
-                <Settings2 className="h-3.5 w-3.5 shrink-0 text-[#D9BB62]" />
+                <Settings2 className="h-3.5 w-3.5 shrink-0 text-[var(--gold-accent)]" />
                 <span className="truncate">{car.transmission}</span>
               </div>
             )}
             {car.seating_capacity != null && (
               <div className="flex items-center gap-1.5 truncate">
-                <Users className="h-3.5 w-3.5 shrink-0 text-[#D9BB62]" />
+                <Users className="h-3.5 w-3.5 shrink-0 text-[var(--gold-accent)]" />
                 <span className="truncate">{car.seating_capacity} Seats</span>
               </div>
             )}
           </div>
         )}
 
-        {/* Actions: BOOK NOW + WHATSAPP ENQUIRY */}
+        {/* Actions: BOOK NOW + WHATSAPP */}
         <div className="mt-auto flex items-center gap-3 pt-5">
           <Link
             href={`/cars/${car.slug}`}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all hover:border-[#D9BB62]/60 hover:bg-white/[0.09]"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--text-primary)] transition-all duration-250 hover:border-[var(--border-gold)] hover:text-[var(--gold-accent)]"
           >
             <span>Book Now</span>
-            <ArrowUpRight className="h-4 w-4 text-[#D9BB62]" />
+            <ArrowUpRight className="h-4 w-4 text-[var(--gold-accent)]" />
           </Link>
 
           {isAvailable ? (
@@ -155,7 +155,7 @@ export function CarCard({ car, whatsappNumber, index = 0 }: CarCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`WhatsApp Enquiry for ${car.name}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-gradient px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#080808] shadow-gold transition-transform duration-200 hover:-translate-y-0.5"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-gradient px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#080808] shadow-gold transition-all duration-250 hover:-translate-y-0.5 hover:scale-[1.02]"
             >
               <MessageCircle className="h-4 w-4" />
               <span>WhatsApp</span>
@@ -165,7 +165,7 @@ export function CarCard({ car, whatsappNumber, index = 0 }: CarCardProps) {
               type="button"
               disabled
               title="This car is currently unavailable for booking"
-              className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs font-medium text-[#B8B8B8]/50"
+              className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-4 py-2.5 text-xs font-medium text-[var(--text-secondary)] opacity-50"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Unavailable</span>
